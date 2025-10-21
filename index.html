@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El ABC de la Energía: Conceptos Fundamentales y Rendimiento</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            transition: background-color 1s ease; /* transición suave para cambio de color */
+        }
+
+        /* Barra lateral fija */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 220px;
+            height: 100%;
+            background-color: #2c3e50;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            transition: background-color 0.5s ease;
+        }
+
+        nav h2 {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        nav button {
+            background-color: #34495e;
+            border: none;
+            color: white;
+            padding: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 14px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        nav button i {
+            margin-right: 10px;
+        }
+
+        nav button:hover {
+            background-color: #1abc9c;
+            transform: scale(1.05); /* pequeño efecto de zoom al pasar el mouse */
+        }
+
+        /* Área de contenido principal */
+        main {
+            margin-left: 240px; /* espacio de la barra */
+            padding: 30px;
+            flex: 1;
+            overflow-y: auto;
+            transition: background-color 1s ease;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .active {
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 50px;
+            padding: 20px;
+            background-color: #ecf0f1;
+            text-align: center;
+            transition: background-color 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h2>El ABC de la Energía</h2>
+        <button onclick="showSection('conceptos', '#f9f9f9')"><i class="fas fa-bolt"></i> Energía, Trabajo y Potencia</button>
+        <button onclick="showSection('renovables', '#d6f5d6')"><i class="fas fa-leaf"></i> Energías Renovables y No Renovables</button>
+        <button onclick="showSection('historia', '#b3e6b3')"><i class="fas fa-history"></i> Historia de la Energía en Argentina</button>
+        <button onclick="showSection('tipos', '#ffe0b3')"><i class="fas fa-solar-panel"></i> Tipos de Energías Renovables</button>
+        <button onclick="showSection('mapa', '#cce0ff')"><i class="fas fa-map-marked-alt"></i> Mapa Interactivo</button>
+        <button onclick="showSection('simulador', '#ffb3d9')"><i class="fas fa-cogs"></i> Simulador Fotovoltaico</button>
+    </nav>
+
+    <main>
+        <div id="conceptos" class="section active">
+            <h1>Energía, Trabajo y Potencia</h1>
+            <p>Placeholder para explicación de energía, trabajo y potencia.</p>
+        </div>
+
+        <div id="renovables" class="section">
+            <h1>Energías Renovables y No Renovables</h1>
+            <p>Placeholder para marco teórico sobre energías.</p>
+        </div>
+
+        <div id="historia" class="section">
+            <h1>Historia de la Energía en Argentina</h1>
+            <p>Placeholder para contexto histórico.</p>
+        </div>
+
+        <div id="tipos" class="section">
+            <h1>Tipos de Energías Renovables en Argentina</h1>
+            <p>Placeholder para explicación de distintos tipos de energía.</p>
+        </div>
+
+        <div id="mapa" class="section">
+            <h1>Mapa Interactivo</h1>
+            <p>Placeholder para mapa interactivo de Argentina.</p>
+        </div>
+
+        <div id="simulador" class="section">
+            <h1>Simulador Fotovoltaico</h1>
+            <p>Placeholder para simulador de energía fotovoltaica.</p>
+        </div>
+
+        <footer>
+            <p>Bibliografía y créditos: <br>
+            Google Sheets, informes oficiales, artículos científicos y fuentes verificadas.</p>
+        </footer>
+    </main>
+
+    <script>
+        function showSection(id, color) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(sec => sec.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.body.style.backgroundColor = color;
+            document.querySelector('main').style.backgroundColor = color;
+            document.querySelector('footer').style.backgroundColor = color;
+        }
+    </script>
+
+</body>
+</html>
